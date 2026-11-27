@@ -65,7 +65,7 @@
         },
       };
       const script = document.createElement('script');
-      const version = 'weekly-board-1';
+      const version = 'server-selection-1';
       const reload = new URL(location.href).searchParams.get('reload');
       const bootstrap = new URL('flutter_bootstrap.js', document.baseURI);
       bootstrap.searchParams.set('v', reload === null ? version : version + '-' + reload);
