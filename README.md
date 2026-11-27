@@ -1,6 +1,6 @@
 # UnSpot Display Flutter Web
 
-Предварительная сборка для активации по PIN и стандартной переговорной.
+Предварительная сборка для активации по PIN и стандартной переговорной с недельным табло.
 
 - [Адрес GitHub Pages](https://viktor-kolbasko-unspot.github.io/display-flutter-codex-hosting/)
 - [Ревизия сборки](docs/BUILD.txt)

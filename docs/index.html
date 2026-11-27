@@ -32,15 +32,47 @@
   <title>UnSpot Display</title>
   <link rel="manifest" href="manifest.json">
 </head>
-<body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
-  <script src="flutter_bootstrap.js" async></script>
+<body style="margin:0;background:#262831;color:#fff;font:16px system-ui,sans-serif">
+  <div id="launch-status" role="status" style="position:fixed;inset:0;display:grid;place-items:center;z-index:10;text-align:center;padding:24px">
+    <div>
+      <h1 style="font-size:24px">UnSpot Display</h1>
+      <p id="launch-message">Loading the display…</p>
+      <button id="launch-retry" type="button" hidden>Try again</button>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const status = document.getElementById('launch-status');
+      const message = document.getElementById('launch-message');
+      const retry = document.getElementById('launch-retry');
+      const showFailure = (text) => {
+        message.textContent = text;
+        retry.hidden = false;
+      };
+      const timer = setTimeout(() => showFailure(
+        'The display is taking longer than expected. Check your connection and try again.'
+      ), 25000);
+      retry.addEventListener('click', () => {
+        const next = new URL(location.href);
+        next.searchParams.set('reload', Date.now());
+        location.replace(next);
+      });
+      window.unspotLaunch = {
+        ready: () => { clearTimeout(timer); status.remove(); },
+        fail: () => {
+          clearTimeout(timer);
+          showFailure('The display could not start. Check your connection and try again.');
+        },
+      };
+      const script = document.createElement('script');
+      const version = 'weekly-board-1';
+      const reload = new URL(location.href).searchParams.get('reload');
+      const bootstrap = new URL('flutter_bootstrap.js', document.baseURI);
+      bootstrap.searchParams.set('v', reload === null ? version : version + '-' + reload);
+      script.src = bootstrap.href;
+      script.onerror = window.unspotLaunch.fail;
+      document.body.append(script);
+    })();
+  </script>
 </body>
 </html>

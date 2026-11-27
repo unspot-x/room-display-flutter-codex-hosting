@@ -36,6 +36,32 @@ if (!window._flutter) {
 _flutter.buildConfig = {"engineRevision":"42d3d75a56efe1a2e9902f52dc8006099c45d937","builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"},{}],"useLocalCanvasKit":true};
 
 
-_flutter.loader.load({
-  config: {fontFallbackBaseUrl: new URL('fallback-fonts/', document.baseURI).href},
-});
+(() => {
+  const version = new URL(document.currentScript.src).searchParams.get('v');
+  for (const build of _flutter.buildConfig.builds) {
+    if (!version || !build.mainJsPath) continue;
+    const entry = new URL(build.mainJsPath, document.baseURI);
+    entry.searchParams.set('v', version);
+    build.mainJsPath = entry.href;
+  }
+  const config = {
+    canvasKitBaseUrl: new URL('canvaskit/', document.baseURI).href,
+    fontFallbackBaseUrl: new URL('fallback-fonts/', document.baseURI).href,
+  };
+  _flutter.loader.load({
+    config,
+    onEntrypointLoaded: async (initializer) => {
+      try {
+        const runner = await initializer.initializeEngine(config);
+        await runner.runApp();
+        window.unspotLaunch?.ready();
+      } catch (error) {
+        console.error('Unable to start Flutter', error);
+        window.unspotLaunch?.fail();
+      }
+    },
+  }).catch((error) => {
+    console.error('Unable to load Flutter', error);
+    window.unspotLaunch?.fail();
+  });
+})();
