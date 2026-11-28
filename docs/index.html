@@ -65,7 +65,7 @@
         },
       };
       const script = document.createElement('script');
-      const version = 'parity-review-4';
+      const version = 'display-controls-1';
       const reload = new URL(location.href).searchParams.get('reload');
       const bootstrap = new URL('flutter_bootstrap.js', document.baseURI);
       bootstrap.searchParams.set('v', reload === null ? version : version + '-' + reload);
