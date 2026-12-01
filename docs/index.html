@@ -52,13 +52,27 @@
       const timer = setTimeout(() => showFailure(
         'The display is taking longer than expected. Check your connection and try again.'
       ), 25000);
-      retry.addEventListener('click', () => {
+      const reloadPage = (automatic) => {
         const next = new URL(location.href);
+        if (automatic && next.searchParams.has('boot-retry')) return;
+        if (automatic) next.searchParams.set('boot-retry', '1');
+        else next.searchParams.delete('boot-retry');
         next.searchParams.set('reload', Date.now());
         location.replace(next);
-      });
+      };
+      const watchdog = setTimeout(() => reloadPage(true), 45000);
+      retry.addEventListener('click', () => reloadPage(false));
       window.unspotLaunch = {
-        ready: () => { clearTimeout(timer); status.remove(); },
+        ready: () => {
+          clearTimeout(timer);
+          clearTimeout(watchdog);
+          status.remove();
+          const current = new URL(location.href);
+          if (current.searchParams.has('boot-retry')) {
+            current.searchParams.delete('boot-retry');
+            history.replaceState(history.state, '', current);
+          }
+        },
         fail: () => {
           clearTimeout(timer);
           showFailure('The display could not start. Check your connection and try again.');
