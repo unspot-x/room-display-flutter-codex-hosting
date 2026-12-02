@@ -1,4 +1,4 @@
 application=UnSpot Display 0.1.0
-source=c7826fae61b21fc37fbd1c427015775e01d70157
+source=ae2412d3c1428ed83de6fcbb158346922cd4bc75
 flutter=3.41.9
-main.dart.js.sha256=d9e42463c93ba3765527ee676304141df68a7b4e24fa75e321be52ddfd57c063
+main.dart.js.sha256=0adb6a536f7726c81d2b0bdb519ff34323b77f4fd4350bf8b2a9cdf8fdf795c5
