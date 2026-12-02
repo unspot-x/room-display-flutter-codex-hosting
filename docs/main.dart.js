@@ -97206,7 +97206,7 @@ else{n=q.a.d
 s=B.b.t1(n.ax,n.y,new A.aAB())}n=B.e.bf(s,60)
 r=B.b.gcg(q.e.f).Q
 r.toString
-return B.e.cP(n*76+30,0,r)},
+return B.e.cP(n*76,0,r)},
 P(a){return new A.hJ(new A.aAx(this),null,this.a.d,null)},
 a9n(a,b){var s,r,q,p,o,n,m=this,l=null,k=m.a.d.as
 k===$&&A.a()
