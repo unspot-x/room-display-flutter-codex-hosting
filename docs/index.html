@@ -45,13 +45,22 @@
       const status = document.getElementById('launch-status');
       const message = document.getElementById('launch-message');
       const retry = document.getElementById('launch-retry');
+      const lang = navigator.language.split('-')[0];
+      const copy = {
+        ru: ['Загрузка дисплея…', 'Повторить', 'Загрузка занимает больше времени, чем обычно. Проверьте соединение и попробуйте ещё раз.', 'Не удалось запустить дисплей. Проверьте соединение и попробуйте ещё раз.'],
+        de: ['Display wird geladen…', 'Erneut versuchen', 'Der Start dauert länger als erwartet. Prüfen Sie die Verbindung und versuchen Sie es erneut.', 'Das Display konnte nicht gestartet werden. Prüfen Sie die Verbindung und versuchen Sie es erneut.'],
+        en: [message.textContent, retry.textContent, 'The display is taking longer than expected. Check your connection and try again.', 'The display could not start. Check your connection and try again.'],
+      };
+      const language = Object.prototype.hasOwnProperty.call(copy, lang) ? lang : 'en';
+      document.documentElement.lang = language;
+      const [loading, again, slow, failure] = copy[language];
+      message.textContent = loading;
+      retry.textContent = again;
       const showFailure = (text) => {
         message.textContent = text;
         retry.hidden = false;
       };
-      const timer = setTimeout(() => showFailure(
-        'The display is taking longer than expected. Check your connection and try again.'
-      ), 25000);
+      const timer = setTimeout(() => showFailure(slow), 25000);
       const reloadPage = (automatic) => {
         const next = new URL(location.href);
         if (automatic && next.searchParams.has('boot-retry')) return;
@@ -75,7 +84,7 @@
         },
         fail: () => {
           clearTimeout(timer);
-          showFailure('The display could not start. Check your connection and try again.');
+          showFailure(failure);
         },
       };
       const script = document.createElement('script');
